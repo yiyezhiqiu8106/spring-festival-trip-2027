@@ -129,19 +129,93 @@ figcaption{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
 
 footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
   color:var(--muted);font-size:12px;line-height:1.8;}
+/* ---------- 寻宝地图 ---------- */
+.hunt-prog{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13.5px;}
+.hunt-prog b{flex:none;font-size:17px;color:var(--red);}
+.hunt-bar{flex:1;height:8px;background:#eee5d2;border-radius:99px;overflow:hidden;min-width:50px;}
+.hunt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .5s;}
+#huntProgText{flex:none;color:var(--muted);font-size:12.5px;}
+.hunt-map{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px 8px;margin-bottom:16px;}
+.hunt-map svg{display:block;width:100%;height:auto;}
+.hunt-node{cursor:pointer;}
+.hmap-cap{margin:6px 6px 4px;color:var(--muted);font-size:12px;text-align:center;}
+.hunt-station{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;scroll-margin-top:56px;}
+.hunt-station.bonus{border:1.5px dashed var(--gold);}
+.hs-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.hs-head h3{margin:0;font-size:17px;}
+.hs-dots{display:inline-flex;gap:5px;margin-left:auto;align-items:center;}
+.hs-dot{width:12px;height:12px;border-radius:50%;background:#eee5d2;border:1px solid #d8cba9;display:inline-block;}
+.hs-dot.on{background:var(--red);border-color:var(--red-deep);}
+.hs-done{display:none;font-size:11.5px;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;transform:rotate(-3deg);}
+.hunt-station.done .hs-done{display:inline-block;}
+.hs-sub{margin:4px 0 0;font-size:13px;color:var(--muted);}
+.hunt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px;}
+.hcard{position:relative;height:308px;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.hcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);}
+.hcard.flip .hcard-inner{transform:rotateY(180deg);}
+.hcard-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;}
+.hcard:not(.flip) .hcard-back{pointer-events:none;}
+.hcard.flip .hcard-front{pointer-events:none;}
+.hcard-front{align-items:center;justify-content:center;padding:12px 10px;text-align:center;}
+.hcard-back{transform:rotateY(180deg);padding:10px;}
+.hbadge{position:absolute;top:8px;left:8px;z-index:2;font-size:11px;border-radius:999px;padding:2px 9px;background:#f3ecdd;color:#7a6a4d;}
+.hbadge.b-riddle{background:#f2dcd6;color:#8f3222;}
+.hbadge.b-photo{background:#f4e8d2;color:#8a6a24;}
+.hclue{max-width:100%;max-height:130px;object-fit:contain;border-radius:8px;}
+.hhint{font-size:12.5px;color:#5c5344;margin:9px 2px 0;line-height:1.55;}
+.hriddle-seal{width:52px;height:52px;background:var(--red);color:#fff;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700;margin-bottom:4px;transform:rotate(-4deg);}
+.hphoto{width:100%;height:112px;object-fit:cover;border-radius:9px;background:#eee7d8;display:block;}
+.hname{font-size:14.5px;font-weight:700;color:var(--red-deep);margin:8px 0 3px;}
+.hfact{font-size:12px;color:#5c5344;line-height:1.55;margin:0;}
+.hgot{flex:none;width:100%;border:none;border-radius:9px;background:var(--red);color:#fff;font-size:13.5px;font-weight:600;padding:8px 0;margin-top:auto;cursor:pointer;font-family:inherit;}
+.hcard:not(.flip) .hgot{pointer-events:none;}
+.hgot:active{background:var(--red-deep);}
+.hcard.got .hgot{background:var(--green);}
+.hcard-back.textonly{justify-content:center;text-align:center;}
+.hcard-back.textonly .hname{font-size:17px;}
+.hstamp{position:absolute;top:6px;right:6px;z-index:3;width:54px;height:54px;border-radius:50%;border:2.5px solid var(--red);color:var(--red);display:none;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;transform:rotate(14deg);background:rgba(255,253,246,.88);text-align:center;line-height:1.2;pointer-events:none;}
+.hcard.got .hstamp{display:flex;animation:stampIn .35s cubic-bezier(.2,2.4,.4,1);}
+@keyframes stampIn{from{transform:rotate(14deg) scale(2.2);opacity:0;}to{transform:rotate(14deg) scale(1);opacity:1;}}
+.hcard.pulse{animation:pop .3s ease;}
+@keyframes pop{50%{transform:scale(1.04);}}
+.hunt-chest{display:flex;align-items:center;gap:14px;background:var(--card);border:2px dashed #d8cba9;border-radius:16px;padding:16px;margin:4px 0 10px;cursor:pointer;scroll-margin-top:56px;}
+.hunt-chest.unlocked{border:2px solid var(--gold);background:linear-gradient(160deg,#fffdf6,#f9efd8);}
+.hc-icon{flex:none;width:56px;height:56px;border-radius:50%;background:#f3ecdd;display:flex;align-items:center;justify-content:center;font-size:27px;}
+.hunt-chest.unlocked .hc-icon{background:#f4e8d2;}
+.hc-body b{font-size:16px;color:var(--red-deep);}
+.hc-body p{margin:3px 0 0;font-size:13px;color:#5c5344;line-height:1.55;}
+.hunt-parent{font-size:12px;color:var(--muted);margin:10px 0 0;}
+.hunt-parent button{border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:12px;padding:3px 10px;color:#7a6a4d;cursor:pointer;font-family:inherit;}
+.hmodal{position:fixed;inset:0;z-index:99;background:rgba(43,37,28,.55);display:none;align-items:center;justify-content:center;padding:18px;}
+.hmodal.show{display:flex;}
+.hcert{background:var(--paper);border:3px double var(--gold);border-radius:16px;max-width:430px;width:100%;padding:26px 22px;text-align:center;position:relative;max-height:86vh;overflow:auto;}
+.cert-seal{width:62px;height:62px;margin:0 auto 10px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:700;transform:rotate(-8deg);}
+.hcert h3{margin:0 0 4px;font-size:21px;color:var(--red-deep);letter-spacing:.06em;}
+.cert-names{font-size:17px;font-weight:700;margin:8px 0;}
+.cert-line{font-size:13.5px;color:#5c5344;margin:6px 0;line-height:1.7;}
+.cert-prize{background:#f6ead0;border-radius:10px;padding:9px 12px;font-size:13px;color:#7a5c1d;margin:12px 0;line-height:1.6;}
+.cert-date{font-size:12px;color:var(--muted);margin-top:10px;}
+.cert-btn{border:none;background:var(--red);color:#fff;border-radius:999px;padding:9px 30px;font-size:14.5px;cursor:pointer;margin-top:8px;font-family:inherit;}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.confetti span{position:absolute;top:-28px;font-size:17px;animation:fall 2.8s ease-in forwards;}
+@keyframes fall{to{transform:translateY(470px) rotate(320deg);opacity:.1;}}
+
 @media (max-width:430px){
   .hero h1{font-size:27px;}
   .day{grid-template-columns:56px minmax(0,1fr);gap:10px;padding:12px;}
   .date .d{font-size:20px;}
   .keys li{grid-template-columns:84px minmax(0,1fr);}
   .ph{height:150px;}
+  .hcard{height:298px;}
+  .hclue{max-height:112px;}
+  .hphoto{height:100px;}
 }
 </style>
 </head>
 <body>
 
 <nav class="nav"><div class="bar">
-  <a href="#days">📅 逐日行程</a><a href="#spots">🏛️ 景点功课</a><a href="#stay">🏨 住宿</a>
+  <a href="#days">📅 逐日行程</a><a href="#spots">🏛️ 景点功课</a><a href="#hunt">🗺️ 寻宝地图</a><a href="#stay">🏨 住宿</a>
   <a href="#keydates">⏰ 关键日子</a><a href="#checklist">🎒 清单</a>
 </div></nav>
 
@@ -373,6 +447,7 @@ footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
           <li><input type="checkbox"><span>在<b>民国馆</b>的街景前拍一张全家福</span></li>
           <li><input type="checkbox"><span>每人投一票：今天<b>最意外的展品</b>是哪个？</span></li>
         </ul>
+        <p class="note">🗺️ 南博站还有 4 张「影子寻宝卡」——翻卡看线索，现场找到就集印 → <a class="jump" href="#hunt-nanbo">寻宝地图</a></p>
       </div>
     </div>
   </article>
@@ -405,6 +480,7 @@ footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
           <li><input type="checkbox"><span>找到「<b>先师手植桧</b>」，猜猜树龄</span></li>
           <li><input type="checkbox"><span>欣泽任务：听完<b>孔融让梨</b>，说说自己让过一次什么</span></li>
         </ul>
+        <p class="note">🗺️ 三孔站还有 4 张「影子寻宝卡」——大成殿、孔子像都在卡里 → <a class="jump" href="#hunt-sankong">寻宝地图</a></p>
       </div>
     </div>
   </article>
@@ -435,9 +511,322 @@ footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
           <li><input type="checkbox"><span>站在<b>天贶殿</b>前抬头看：屋檐和故宫的太和殿像不像？</span></li>
           <li><input type="checkbox"><span>在<b>1907年老照片</b>同一个角度，拍一张「跨了120年」的合影</span></li>
         </ul>
+        <p class="note">🗺️ 岱庙是加印站——有 4 张寻宝卡，含一张用 <b>1907 年老照片</b>当线索的 → <a class="jump" href="#hunt-daimiao">寻宝地图</a></p>
       </div>
     </div>
   </article>
+</section>
+
+<section id="hunt">
+  <h2><span class="seal serif">宝</span>寻宝地图 · 沿路集印，终点开箱</h2>
+  <p class="sec-note">翻卡看线索 → 现场找到真身 → 按「我找到了」集章；进度手机会记住，出发前也可以先翻一翻预习。只有真正到了现场才按——这是全家的君子协定。纪念馆不参与寻宝：在那里，我们只「铭记」。</p>
+
+  <div class="hunt-prog">
+    <b id="huntCount" class="serif">0 / 12</b>
+    <div class="hunt-bar"><i id="huntBarFill"></i></div>
+    <span id="huntProgText">三站集印，终点开宝箱</span>
+  </div>
+
+  <div class="hunt-map">
+    <svg viewBox="0 0 720 470" role="img" aria-label="寻宝地图：南京博物院站、三孔站、岱庙加印站与济南终点宝箱">
+      <path d="M612,418 C560,410 470,380 405,318 C350,265 300,240 252,208 C230,180 215,155 198,128 C185,105 165,75 142,52"
+            fill="none" stroke="#d9c9a8" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11"/>
+      <circle cx="612" cy="418" r="6" fill="#fff" stroke="#b9ac93" stroke-width="2.5"/>
+      <text x="612" y="444" text-anchor="middle" font-size="13" fill="#8d8170">慈溪 · 出发</text>
+
+      <g class="hunt-node" data-goto="hunt-nanbo">
+        <circle cx="405" cy="318" r="24" fill="#fffdf6" stroke="#a83a2a" stroke-width="3"/>
+        <text x="405" y="326" text-anchor="middle" font-size="20">🏛️</text>
+        <text x="405" y="360" text-anchor="middle" font-size="13.5" font-weight="600" fill="#2b251c">南京博物院站</text>
+        <text x="405" y="376" text-anchor="middle" font-size="11" fill="#8d8170">4张卡 · 1/30下午</text>
+        <g data-stamp="nanbo" transform="translate(433,292) rotate(12)" opacity="0">
+          <circle r="15" fill="rgba(255,253,246,.9)" stroke="#a83a2a" stroke-width="2.5"/>
+          <text y="5.5" text-anchor="middle" font-size="15" font-weight="700" fill="#a83a2a">博</text>
+        </g>
+      </g>
+
+      <g class="hunt-node" data-goto="hunt-sankong">
+        <circle cx="252" cy="208" r="24" fill="#fffdf6" stroke="#a83a2a" stroke-width="3"/>
+        <text x="252" y="216" text-anchor="middle" font-size="20">🏮</text>
+        <text x="252" y="250" text-anchor="middle" font-size="13.5" font-weight="600" fill="#2b251c">三孔站</text>
+        <text x="252" y="266" text-anchor="middle" font-size="11" fill="#8d8170">4张卡 · 2/1全天</text>
+        <g data-stamp="sankong" transform="translate(280,182) rotate(-10)" opacity="0">
+          <circle r="15" fill="rgba(255,253,246,.9)" stroke="#a83a2a" stroke-width="2.5"/>
+          <text y="5.5" text-anchor="middle" font-size="15" font-weight="700" fill="#a83a2a">孔</text>
+        </g>
+      </g>
+
+      <g class="hunt-node" data-goto="hunt-daimiao">
+        <circle cx="198" cy="128" r="24" fill="#fffdf6" stroke="#c2963f" stroke-width="3" stroke-dasharray="5 4"/>
+        <text x="198" y="136" text-anchor="middle" font-size="20">⭐</text>
+        <text x="170" y="124" text-anchor="end" font-size="13.5" font-weight="600" fill="#2b251c">岱庙（加印站）</text>
+        <text x="170" y="140" text-anchor="end" font-size="11" fill="#8d8170">4张卡 · 有精力就去</text>
+        <g data-stamp="daimiao" transform="translate(226,102) rotate(10)" opacity="0">
+          <circle r="15" fill="rgba(255,253,246,.9)" stroke="#c2963f" stroke-width="2.5"/>
+          <text y="5.5" text-anchor="middle" font-size="15" font-weight="700" fill="#c2963f">岱</text>
+        </g>
+      </g>
+
+      <g class="hunt-node" id="huntChestNode" data-chest="1">
+        <circle id="chestRing" cx="142" cy="52" r="30" fill="none" stroke="#c2963f" stroke-width="2" opacity="0" style="display:none">
+          <animate attributeName="r" values="28;34;28" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values=".9;.2;.9" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle id="chestCircle" cx="142" cy="52" r="26" fill="#eee5d2" stroke="#b9ac93" stroke-width="3"/>
+        <text id="chestEmoji" x="142" y="61" text-anchor="middle" font-size="24">🔒</text>
+        <text x="176" y="46" font-size="13.5" font-weight="700" fill="#a83a2a">终点 · 宝箱</text>
+        <text x="176" y="62" font-size="11" fill="#8d8170">主线8张集齐解锁</text>
+      </g>
+    </svg>
+    <p class="hmap-cap">示意图，非精确比例 ｜ 点站点节点可跳到该站寻宝卡</p>
+  </div>
+
+  <!-- 南京博物院站 -->
+  <div class="hunt-station" id="hunt-nanbo" data-station="nanbo">
+    <div class="hs-head">
+      <h3>🏛️ 南京博物院站</h3><span class="pill tag-sight">1/30 下午</span>
+      <span class="hs-done">全收✓</span>
+      <span class="hs-dots"><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i></span>
+    </div>
+    <p class="hs-sub">4 张卡都在馆内——历史馆是六朝主题的主战场，带娃逛两小时精华，边逛边翻卡。</p>
+    <div class="hunt-grid">
+      <div class="hcard" data-card="nb1" data-station="nanbo">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_camel.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">它驮了上千年的「货」——在历史馆的展柜里找这峰「沙漠货车」。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/nanbo_camel.jpg" alt="彩绘陶骆驼俑" loading="lazy">
+            <b class="hname">彩绘陶骆驼俑</b>
+            <p class="hfact">骆驼是一千年前丝绸之路上的「货车」，这峰驮着货物的陶骆驼，就是古代「国际物流」的实物证据。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="nb2" data-station="nanbo">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_chimes.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">成语「金声玉振」说的那支「石头乐队」——它已经在那儿等了两千多年。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/nanbo_chimes.jpg" alt="编磬（古代乐器）" loading="lazy">
+            <b class="hname">编磬</b>
+            <p class="hfact">成语「金声玉振」说的就是它——2500 年前的石头乐队。找到后敲不着没关系，想象一下它的声音。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="nb3" data-station="nanbo">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-riddle">谜语</span>
+            <div class="hriddle-seal serif">谜</div>
+            <p class="hhint">整整一层楼「埋在地下」，里头却有电车、老招牌和商铺——走进去像穿越回 1930 年代的南京。这是哪儿？</p>
+          </div>
+          <div class="hcard-face hcard-back textonly">
+            <b class="hname">民国馆</b>
+            <p class="hfact">博物院最出圈的展馆：整层楼复原了 1930 年代的南京街景。别忘了顺手完成功课——在街景前拍一张全家福。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="nb4" data-station="nanbo">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-riddle">谜语</span>
+            <div class="hriddle-seal serif">谜</div>
+            <p class="hhint">一道要抬头的谜语：答案就在你头顶上方——进了展厅你就明白。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/nanbo_inside.jpg" alt="展馆内部的彩画天花" loading="lazy">
+            <b class="hname">彩画天花板</b>
+            <p class="hfact">进展厅记得抬头看——古人的「吊顶」，比商场的漂亮多了。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三孔站 -->
+  <div class="hunt-station" id="hunt-sankong" data-station="sankong">
+    <div class="hs-head">
+      <h3>🏮 三孔站</h3><span class="pill tag-sight">2/1 全天</span>
+      <span class="hs-done">全收✓</span>
+      <span class="hs-dots"><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i></span>
+    </div>
+    <p class="hs-sub">4 张卡藏在孔庙的古柏、石柱和大殿之间——见「课本里的爷爷」之前，先把卡翻熟。</p>
+    <div class="hunt-grid">
+      <div class="hcard" data-card="sk1" data-station="sankong">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_dacheng.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">「中国三大殿」之一，和故宫太和殿齐名——找到它气派的屋顶。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/kongmiao_dacheng.jpg" alt="孔庙大成殿" loading="lazy">
+            <b class="hname">孔庙大成殿</b>
+            <p class="hfact">民间把它与北京故宫太和殿并称「中国三大殿」。找到后，别忘了数一数殿前盘龙石柱有几根。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="sk2" data-station="sankong">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_confucius.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">语文课本里「编书的爷爷」来了——他就端坐在大殿之上。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/kongmiao_confucius.jpg" alt="大成殿内孔子像" loading="lazy">
+            <b class="hname">孔子像（大成殿内）</b>
+            <p class="hfact">课本里的「子曰」，本尊来了——他就是和弟子们编成《论语》的那位爷爷。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="sk3" data-station="sankong">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-riddle">谜语</span>
+            <div class="hriddle-seal serif">谜</div>
+            <p class="hhint">数宝任务：大成殿前一排石柱，刻着盘龙、整根石料雕成、全国罕见——它们有几根？</p>
+          </div>
+          <div class="hcard-face hcard-back textonly">
+            <b class="hname">盘龙石柱</b>
+            <p class="hfact">大成殿前的盘龙石柱是整根石料雕出来的，全国罕见。数一数有几根，再和故宫的柱子比一比——问孩子喜欢哪一根。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="sk4" data-station="sankong">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-riddle">谜语</span>
+            <div class="hriddle-seal serif">谜</div>
+            <p class="hhint">这棵树是孔子亲手种的——原树早不在了，后代几度补种，「精神」没死。这是哪棵树？</p>
+          </div>
+          <div class="hcard-face hcard-back textonly">
+            <b class="hname">先师手植桧</b>
+            <p class="hfact">传说是孔子亲手种的树；今树为后世几度补种，但「有教无类」的精神一直传到了今天。猜猜它的树龄。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 岱庙站（加印） -->
+  <div class="hunt-station bonus" id="hunt-daimiao" data-station="daimiao">
+    <div class="hs-head">
+      <h3>⭐ 岱庙站 <span style="font-size:12px;color:#8a6a24;font-weight:600">加印</span></h3><span class="pill tag-rest">岳家日 · 有精力就去</span>
+      <span class="hs-done">全收✓</span>
+      <span class="hs-dots"><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i><i class="hs-dot"></i></span>
+    </div>
+    <p class="hs-sub">加印站：住岳家三晚，去留全凭当天精力。4 张卡集齐拿金印「大满贯」——不勉强，随缘。</p>
+    <div class="hunt-grid">
+      <div class="hcard" data-card="dm1" data-station="daimiao">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_gate.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">岱庙的大门，像一座小城楼——古代皇帝上山封禅前「打卡」的起点。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/daimiao_gate.jpg" alt="岱庙正阳门" loading="lazy">
+            <b class="hname">正阳门</b>
+            <p class="hfact">岱庙的正门，像一座小城楼——岱庙就是皇帝登泰山封禅前的「行宫」和祭祀起点。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="dm2" data-station="daimiao">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge">影子</span>
+            <img class="hclue" src="img/hunt/shadow_tiankuang.jpg" alt="寻宝线索：黑色剪影，猜猜是什么" loading="lazy">
+            <p class="hhint">「中国三大殿」之一，宋代建起的大殿——站在它面前抬头看：和故宫太和殿像不像？</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/daimiao_tiankuang.jpg" alt="岱庙天贶殿" loading="lazy">
+            <b class="hname">天贶殿</b>
+            <p class="hfact">宋代建起的大殿，民间把它与故宫太和殿、孔庙大成殿并称「中国三大殿」。抬头比一比屋檐。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="dm3" data-station="daimiao">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-photo">老照片</span>
+            <img class="hclue" src="img/daimiao_1907.jpg" alt="寻宝线索：一张1907年的老照片" loading="lazy">
+            <p class="hhint">这张照片拍下于 120 年前——找到照片里的同一个位置，摆一个同样的队形合影。</p>
+          </div>
+          <div class="hcard-face hcard-back">
+            <img class="hphoto" src="img/daimiao_1907.jpg" alt="1907年的岱庙老照片" loading="lazy">
+            <b class="hname">1907 年的岱庙</b>
+            <p class="hfact">120 年前，院子里的人还穿着长袍；古建筑到今天还站着。找到同一角度，拍一张「跨了120年」的合影。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+      <div class="hcard" data-card="dm4" data-station="daimiao">
+        <div class="hcard-inner">
+          <div class="hcard-face hcard-front">
+            <span class="hbadge b-riddle">谜语</span>
+            <div class="hriddle-seal serif">谜</div>
+            <p class="hhint">大殿里挂着一幅几百岁的「出门仪仗漫画」——画的是泰山神去「上班」。仪仗队要去哪儿？</p>
+          </div>
+          <div class="hcard-face hcard-back textonly">
+            <b class="hname">天贶殿宋代壁画</b>
+            <p class="hfact">天贶殿里有一幅宋代大型壁画：泰山神出门「上班」的仪仗队伍，长达数米，像一幅展开的连环画。找到它仔细看。</p>
+            <button class="hgot" type="button">📍 我找到了！</button>
+          </div>
+        </div>
+        <div class="hstamp">已收入<br>✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hunt-chest" id="huntChest">
+    <div class="hc-icon" id="chestIcon">🔒</div>
+    <div class="hc-body">
+      <b id="chestTitle">终点宝箱 · 济南的家</b>
+      <p id="chestText">集齐南京博物院＋三孔共 8 张主线卡即可开箱；岱庙 4 张是金印加印。</p>
+    </div>
+  </div>
+  <p class="hunt-parent">家长管理：<button id="huntReset" type="button">重置寻宝进度</button>（会清空 12 张卡的收集记录，不影响上方功课打勾）</p>
+
+  <div class="hmodal" id="huntModal" role="dialog" aria-modal="true" aria-label="旅行寻宝家证书">
+    <div class="hcert">
+      <div class="confetti" id="confetti"></div>
+      <div class="cert-seal serif">宝</div>
+      <h3 class="serif">旅行寻宝家证书</h3>
+      <p class="cert-names">袁梦泽 · 袁欣泽</p>
+      <p class="cert-line" id="certCount">在 2027 春节家庭自驾行程中集齐寻宝卡</p>
+      <p class="cert-line">你们用脚步把课本里的文字，走成了眼前的山河，<br>亲手完成了这堂「路上的课」——特发此证，予以肯定。</p>
+      <div class="cert-prize">🎁 奖品：凭此证书向爸妈兑换 <b>一个小愿望</b>（合理范围）——爸妈请按需兑现。</div>
+      <p class="cert-date">2027年春 · 1月29日–2月4日 · 济南，到家</p>
+      <button class="cert-btn" id="certClose" type="button">收下印章</button>
+    </div>
+  </div>
 </section>
 
 <section id="stay">
@@ -560,6 +949,146 @@ footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
       });
     });
   }catch(e){}
+})();
+
+/* ---------- 寻宝卡：翻卡 / 集章 / 进度 / 宝箱 / 证书 ---------- */
+(function(){
+  var MAIN = ['nb1','nb2','nb3','nb4','sk1','sk2','sk3','sk4'];
+  var BONUS = ['dm1','dm2','dm3','dm4'];
+  var ALL = MAIN.concat(BONUS);
+  var STATIONS = {nanbo:['nb1','nb2','nb3','nb4'], sankong:['sk1','sk2','sk3','sk4'], daimiao:ALL.slice(8)};
+  function hk(id){ return 'trip2027_hunt_' + id; }
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.hcard'));
+
+  function got(id){ try{ return localStorage.getItem(hk(id)) === '1'; }catch(e){ return false; } }
+  function setGot(id, v){ try{ if(v) localStorage.setItem(hk(id),'1'); else localStorage.removeItem(hk(id)); }catch(e){} }
+
+  function openCert(){
+    var m = document.getElementById('huntModal'); if(!m) return;
+    var bonusN = BONUS.filter(got).length;
+    var cc = document.getElementById('certCount');
+    if(cc) cc.textContent = '在 2027 春节家庭自驾行程中完成寻宝——主线 8 / 8'
+      + (bonusN > 0 ? '，岱庙加印 ' + bonusN + ' / 4' : '')
+      + (BONUS.every(got) ? '，全程大满贯！' : '。');
+    m.classList.add('show');
+    dropConfetti();
+  }
+  function closeCert(){ var m = document.getElementById('huntModal'); if(m) m.classList.remove('show'); }
+
+  function dropConfetti(){
+    var box = document.getElementById('confetti'); if(!box) return;
+    box.innerHTML = '';
+    var em = ['🎉','✨','🎊','⭐','🏮'];
+    for(var i=0;i<14;i++){
+      var s = document.createElement('span');
+      s.textContent = em[i % em.length];
+      s.style.left = (4 + Math.random()*92) + '%';
+      s.style.animationDelay = (Math.random()*0.8).toFixed(2) + 's';
+      box.appendChild(s);
+    }
+    setTimeout(function(){ box.innerHTML=''; }, 3600);
+  }
+
+  function refresh(){
+    var total = 0;
+    cards.forEach(function(c){
+      var id = c.getAttribute('data-card');
+      var btn = c.querySelector('.hgot');
+      if(got(id)){
+        c.classList.add('got'); total++;
+        if(btn) btn.textContent = '✓ 已找到 · 点我收回';
+      }else{
+        c.classList.remove('got');
+        if(btn) btn.textContent = '📍 我找到了！';
+      }
+    });
+    Object.keys(STATIONS).forEach(function(st){
+      var panel = document.getElementById('hunt-' + st); if(!panel) return;
+      var n = STATIONS[st].filter(got).length;
+      var dots = panel.querySelectorAll('.hs-dot');
+      for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', i < n);
+      panel.classList.toggle('done', n === STATIONS[st].length);
+      var seal = document.querySelector('[data-stamp="' + st + '"]');
+      if(seal) seal.setAttribute('opacity', n === STATIONS[st].length ? '1' : '0');
+    });
+    var fill = document.getElementById('huntBarFill'); if(fill) fill.style.width = (total/12*100) + '%';
+    var cnt = document.getElementById('huntCount'); if(cnt) cnt.textContent = total + ' / 12';
+    var mainN = MAIN.filter(got).length, bonusN = BONUS.filter(got).length;
+    var txt = document.getElementById('huntProgText');
+    if(txt) txt.textContent = mainN >= 8
+      ? (bonusN >= 4 ? '大满贯！点宝箱领取证书' : '主线集齐！点宝箱开箱')
+      : '主线 ' + mainN + '/8 · 加印 ' + bonusN + '/4';
+    var unlocked = mainN >= 8;
+    var chest = document.getElementById('huntChest');
+    if(chest){
+      chest.classList.toggle('unlocked', unlocked);
+      var icon = document.getElementById('chestIcon'); if(icon) icon.textContent = unlocked ? '🎁' : '🔒';
+      var title = document.getElementById('chestTitle'); if(title) title.textContent = unlocked ? '宝箱已开箱！' : '终点宝箱 · 济南的家';
+      var body = document.getElementById('chestText'); if(body) body.textContent = unlocked ? '点一下，领取「旅行寻宝家证书」。' : '集齐南京博物院＋三孔共 8 张主线卡即可开箱；岱庙 4 张是金印加印。';
+    }
+    var ring = document.getElementById('chestRing'); if(ring) ring.style.display = unlocked ? '' : 'none';
+    var emoji = document.getElementById('chestEmoji'); if(emoji) emoji.textContent = unlocked ? '🎁' : '🔒';
+    if(unlocked){
+      try{
+        if(localStorage.getItem('trip2027_hunt_cert_shown') !== '1'){
+          localStorage.setItem('trip2027_hunt_cert_shown','1');
+          setTimeout(openCert, 700);
+        }
+      }catch(e){}
+    }else{
+      try{ localStorage.removeItem('trip2027_hunt_cert_shown'); }catch(e){}
+    }
+  }
+
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('flip'); });
+    var btn = c.querySelector('.hgot');
+    if(btn) btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var id = c.getAttribute('data-card');
+      setGot(id, !got(id));
+      refresh();
+      if(got(id)){
+        c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse');
+        setTimeout(function(){ c.classList.remove('flip'); }, 450);
+      }
+    });
+  });
+
+  document.querySelectorAll('.hunt-node').forEach(function(g){
+    g.addEventListener('click', function(){
+      if(g.getAttribute('data-chest')){
+        if(MAIN.filter(got).length >= 8){ openCert(); }
+        else{ var el = document.getElementById('huntChest'); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }
+        return;
+      }
+      var t = g.getAttribute('data-goto'); if(!t) return;
+      var el2 = document.getElementById(t);
+      if(el2) el2.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  var chest = document.getElementById('huntChest');
+  if(chest) chest.addEventListener('click', function(){
+    if(MAIN.filter(got).length >= 8) openCert();
+  });
+  var ccBtn = document.getElementById('certClose');
+  if(ccBtn) ccBtn.addEventListener('click', closeCert);
+  var modal = document.getElementById('huntModal');
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) closeCert(); });
+
+  var rs = document.getElementById('huntReset');
+  if(rs) rs.addEventListener('click', function(){
+    if(!confirm('清空全部寻宝收集进度？（功课打勾不受影响）')) return;
+    try{
+      ALL.forEach(function(id){ localStorage.removeItem(hk(id)); });
+      localStorage.removeItem('trip2027_hunt_cert_shown');
+    }catch(e){}
+    cards.forEach(function(c){ c.classList.remove('flip'); });
+    refresh();
+  });
+
+  refresh();
 })();
 </script>
 </body>
