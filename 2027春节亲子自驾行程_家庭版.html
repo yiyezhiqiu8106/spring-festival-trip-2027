@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027春节亲子自驾 · 慈溪→济南 | 行程总览</title>
+<style>
+:root{
+  --paper:#f6f1e6; --card:#fffdf6; --ink:#2b251c; --muted:#8d8170;
+  --line:#e8ddc9; --red:#a83a2a; --red-deep:#7c2517; --gold:#c2963f; --green:#51794f;
+}
+*{box-sizing:border-box;}
+html,body{overflow-x:clip;}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.65;font-size:15px;}
+.serif{font-family:"Songti SC","STSong","SimSun",serif;}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px;}
+
+/* ---------- 顶部导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,241,230,.97);border-bottom:1px solid var(--line);}
+.nav .bar{max-width:780px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:9px 16px;-webkit-overflow-scrolling:touch;}
+.nav .bar::-webkit-scrollbar{display:none;}
+.nav a{flex:none;font-size:13px;color:#6d5c40;text-decoration:none;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:4px 13px;}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(165deg,var(--red-deep) 0%,var(--red) 78%);color:#fdf8ee;
+  padding:40px 16px 32px;border-bottom:3px solid var(--gold);}
+.hero-tag{display:inline-block;font-size:12px;letter-spacing:.08em;color:#f3d9a8;
+  border:1px solid rgba(243,217,168,.55);border-radius:999px;padding:3px 12px;margin-bottom:14px;}
+.hero h1{margin:0 0 10px;font-size:34px;line-height:1.25;font-weight:700;letter-spacing:.02em;}
+.hero .sub{margin:0 0 6px;font-size:17px;color:#f6e7cd;}
+.hero .meta{margin:0 0 8px;font-size:14px;color:#eed9b8;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.hero-pill{background:rgba(253,248,238,.14);border:1px solid rgba(253,248,238,.35);
+  border-radius:999px;padding:4px 13px;font-size:13px;color:#fdf8ee;}
+
+/* ---------- 区块 ---------- */
+section{padding:28px 0 6px;}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:21px;font-weight:700;}
+.seal{flex:none;width:28px;height:28px;background:var(--red);color:#fff;border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;}
+.sec-note{margin:0 0 16px;color:var(--muted);font-size:13px;}
+
+/* ---------- 路线图 ---------- */
+.map-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px 8px;}
+.map-card svg{display:block;width:100%;height:auto;}
+.map-cap{margin:6px 6px 4px;color:var(--muted);font-size:12px;text-align:center;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;}
+.stat b{display:block;font-size:22px;color:var(--red);line-height:1.3;}
+.stat span{font-size:12.5px;color:var(--muted);}
+
+/* ---------- 天卡 ---------- */
+.day{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;}
+.date{background:#f3ecdd;border-radius:10px;text-align:center;padding:10px 4px;align-self:start;}
+.date .d{display:block;font-size:24px;font-weight:700;color:var(--red);line-height:1.15;}
+.date .m,.date .w{display:block;font-size:11.5px;color:var(--muted);}
+.day h3{margin:0 0 6px;font-size:16.5px;line-height:1.45;}
+.route-line{margin:0 0 8px;font-size:13px;color:var(--gold);font-weight:600;}
+.day ul{margin:0;padding-left:18px;}
+.day li{margin-bottom:5px;font-size:14px;}
+.pill{display:inline-block;vertical-align:2px;font-size:11.5px;border-radius:999px;padding:1.5px 9px;margin-left:6px;white-space:nowrap;}
+.tag-travel{background:#f4e8d2;color:#8a6a24;}
+.tag-sight{background:#f2dcd6;color:#8f3222;}
+.tag-rest{background:#dfe9dc;color:#3f6440;}
+.tag-home{background:#ece5d3;color:#6b5c39;}
+.jump{color:var(--red);text-decoration:none;border-bottom:1px dashed var(--red);}
+.note{display:inline-block;margin-top:8px;font-size:12.5px;background:#f6ead0;border-radius:8px;
+  padding:3px 10px;color:#7a5c1d;}
+.stay-line{margin:9px 0 0;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;}
+
+/* ---------- 场馆大卡（图+功课+寻宝） ---------- */
+.spot-card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden;}
+.banner{display:block;width:100%;height:auto;}
+.sc-inner{padding:16px;}
+.sc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:4px;}
+.sc-head h3{margin:0;font-size:18px;line-height:1.4;}
+.why{font-size:14.5px;color:var(--red-deep);border-left:3px solid var(--gold);padding-left:11px;margin:12px 0;}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.t{font-size:11.5px;border-radius:999px;padding:2px 9px;background:#f3ecdd;color:#7a6a4d;}
+.t.free{background:#e2ecdf;color:#3f6440;}
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0;}
+figure{margin:0;min-width:0;}
+.ph{width:100%;height:168px;object-fit:cover;border-radius:10px;display:block;background:#eee7d8;}
+figcaption{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
+.prep h4,.quest-box h4{margin:14px 0 6px;font-size:15px;}
+.prep ul{margin:0;padding-left:18px;font-size:13.5px;}
+.prep li{margin-bottom:7px;}
+.parent-note{font-size:12.5px;color:#7a5c1d;background:#f6ead0;border-radius:10px;padding:9px 12px;margin-top:10px;}
+.quest-box{background:#f4efe1;border-radius:12px;padding:12px 14px;margin-top:14px;}
+.quest{list-style:none;margin:0;padding:0;}
+.quest li{display:flex;gap:9px;align-items:flex-start;margin-bottom:8px;font-size:13.5px;}
+.quest input{margin-top:3px;width:17px;height:17px;accent-color:var(--red);flex:none;}
+
+/* ---------- 住宿 ---------- */
+.hotel-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.hotel-card h4{margin:0 0 4px;font-size:15.5px;line-height:1.5;}
+.hotel-card .rec{font-size:14px;color:#4a4234;margin:6px 0 0;}
+.hotel-card .price{font-size:12.5px;color:var(--muted);margin-top:8px;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;}
+.chip{font-size:11.5px;background:#f3ecdd;border-radius:999px;padding:2.5px 10px;color:#7a6a4d;}
+.chip.hot{background:#f2dcd6;color:#8f3222;}
+.pick{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:999px;padding:1.5px 9px;margin-left:6px;vertical-align:2px;}
+.quote{font-size:12.5px;color:#6d6250;background:#f6f1e4;border-radius:10px;padding:8px 12px;margin-top:9px;line-height:1.6;}
+.quote b{color:#8a6a24;}
+.stay-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.stay-item b{font-size:15px;}
+.stay-item p{margin:3px 0 0;font-size:13px;color:var(--muted);}
+.nights{flex:none;background:var(--red);color:#fff;border-radius:999px;font-size:12.5px;
+  padding:3px 11px;white-space:nowrap;}
+.nights.gray{background:#b9ac93;}
+.car-note{background:#f6ead0;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6d5320;margin:12px 0;}
+
+/* ---------- 关键日子 / 清单 ---------- */
+.keys{list-style:none;margin:0;padding:0;}
+.keys li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 2px;
+  border-bottom:1px dashed var(--line);align-items:baseline;}
+.keys li:last-child{border-bottom:none;}
+.keys .k{font-weight:700;color:var(--red);font-size:14px;}
+.keys .v{font-size:14px;}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;}
+.check .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+.check h4{margin:0 0 7px;font-size:14px;color:var(--red-deep);}
+.check p{margin:0;font-size:13px;color:#5c5344;}
+
+footer{margin-top:34px;padding:22px 16px 30px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px;line-height:1.8;}
+@media (max-width:430px){
+  .hero h1{font-size:27px;}
+  .day{grid-template-columns:56px minmax(0,1fr);gap:10px;padding:12px;}
+  .date .d{font-size:20px;}
+  .keys li{grid-template-columns:84px minmax(0,1fr);}
+  .ph{height:150px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="bar">
+  <a href="#days">📅 逐日行程</a><a href="#spots">🏛️ 景点功课</a><a href="#stay">🏨 住宿</a>
+  <a href="#keydates">⏰ 关键日子</a><a href="#checklist">🎒 清单</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="hero-tag">国务院办公厅通知 · 除夕2月5日 · 1月31日（周日）调休上班</span>
+    <h1 class="serif">2027 春节亲子自驾</h1>
+    <p class="sub serif">慈溪 → 南京 → 曲阜 → 泰安 → 济南老家</p>
+    <p class="meta">1月29日（周五）晚出发 · 2月4日下午到家 · 2月5日除夕——这个年，我们开着车慢慢回家。</p>
+    <div class="hero-pills">
+      <span class="hero-pill">👨‍👩‍👦‍👦 袁震 · 付莎莎 · 袁梦泽(13岁) · 袁欣泽(8岁)</span>
+      <span class="hero-pill">全程驾车约 1000 公里</span>
+      <span class="hero-pill">8 天行程 · 6 晚在外</span>
+      <span class="hero-pill">每站附「预习功课」＋「现场寻宝」，出发前做起来</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="route">
+  <h2><span class="seal serif">路</span>路线一览</h2>
+  <p class="sec-note">四段长途全部安排在白天或傍晚出发，天黑前到店；中间在岳母家休整三个晚上再进济南。</p>
+  <div class="map-card">
+    <svg viewBox="0 0 720 470" role="img" aria-label="行程路线示意图：慈溪到南京到曲阜到泰安到济南">
+      <path d="M612,418 C560,410 470,380 405,318 C350,265 300,240 252,208 C230,180 215,155 198,128 C185,105 165,75 142,52"
+            fill="none" stroke="#a83a2a" stroke-width="4" stroke-linecap="round"/>
+      <g font-size="11.5">
+        <rect x="458" y="382" width="120" height="24" rx="12" fill="#fffdf6" stroke="#e8ddc9"/>
+        <text x="518" y="398" text-anchor="middle" fill="#7a6a4d">374km · 约5小时</text>
+        <rect x="298" y="230" width="120" height="24" rx="12" fill="#fffdf6" stroke="#e8ddc9"/>
+        <text x="358" y="246" text-anchor="middle" fill="#7a6a4d">471km · 约6.5小时</text>
+        <rect x="92" y="168" width="112" height="24" rx="12" fill="#fffdf6" stroke="#e8ddc9"/>
+        <text x="148" y="184" text-anchor="middle" fill="#7a6a4d">72km · 约1小时</text>
+        <rect x="212" y="76" width="112" height="24" rx="12" fill="#fffdf6" stroke="#e8ddc9"/>
+        <text x="268" y="92" text-anchor="middle" fill="#7a6a4d">78km · 约1小时</text>
+      </g>
+      <g>
+        <circle cx="612" cy="418" r="8" fill="#fff" stroke="#a83a2a" stroke-width="3"/>
+        <text x="612" y="446" text-anchor="middle" font-size="15" font-weight="600" fill="#2b251c">慈溪</text>
+        <text x="612" y="463" text-anchor="middle" font-size="11" fill="#8d8170">1月29日晚出发</text>
+        <circle cx="405" cy="318" r="8" fill="#fff" stroke="#a83a2a" stroke-width="3"/>
+        <text x="421" y="314" font-size="15" font-weight="600" fill="#2b251c">南京</text>
+        <text x="421" y="331" font-size="11" fill="#8d8170">1/29–31 · 住2晚 · 双博物馆</text>
+        <circle cx="252" cy="208" r="8" fill="#fff" stroke="#a83a2a" stroke-width="3"/>
+        <text x="236" y="204" text-anchor="end" font-size="15" font-weight="600" fill="#2b251c">曲阜</text>
+        <text x="236" y="221" text-anchor="end" font-size="11" fill="#8d8170">1/31 · 住1晚 · 三孔</text>
+        <circle cx="198" cy="128" r="8" fill="#fff" stroke="#a83a2a" stroke-width="3"/>
+        <text x="214" y="124" font-size="15" font-weight="600" fill="#2b251c">泰安</text>
+        <text x="214" y="141" font-size="11" fill="#8d8170">2/1–3 · 岳母家3晚</text>
+        <circle cx="142" cy="52" r="9" fill="#a83a2a" stroke="#fff" stroke-width="3"/>
+        <text x="160" y="48" font-size="15" font-weight="700" fill="#a83a2a">济南 · 家</text>
+        <text x="160" y="65" font-size="11" fill="#8d8170">2/4 到家 · 除夕过年</text>
+      </g>
+    </svg>
+    <p class="map-cap">示意图，非精确地图比例 ｜ 里程为路线接口实测值，实际驾驶请留余量</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b class="serif">8天</b><span>1月29日 – 2月5日</span></div>
+    <div class="stat"><b class="serif">≈1000km</b><span>全程驾车里程</span></div>
+    <div class="stat"><b class="serif">5天</b><span>请假（含1/31调休班）</span></div>
+    <div class="stat"><b class="serif">2大馆</b><span>纪念馆＋南京博物院·免费</span></div>
+    <div class="stat"><b class="serif">3孔</b><span>孔庙·孔府·孔林</span></div>
+  </div>
+</section>
+
+<section id="days">
+  <h2><span class="seal serif">程</span>逐日行程</h2>
+  <p class="sec-note">节奏原则：长途日不排景点，游览日中午有饭休整，岳家三晚彻底放空。</p>
+
+  <article class="day">
+    <div class="date"><span class="d serif">29</span><span class="m">1月</span><span class="w">周五</span></div>
+    <div>
+      <h3>夜驰 · 慈溪 → 南京<span class="pill tag-travel">赶路日</span></h3>
+      <p class="route-line">🚗 374公里 · 约5小时</p>
+      <ul>
+        <li>晚饭后 <b>19:00 出发</b>，途中服务区休息一次</li>
+        <li>约<b>午夜抵达南京酒店</b>——前台24小时营业、入住办理到次日06:00，凌晨到店没问题（订房时再报备一次）</li>
+      </ul>
+      <p class="stay-line">🏨 宿：南京 · 大行宫一带（连住两晚，行李不用反复收）</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">30</span><span class="m">1月</span><span class="w">周六</span></div>
+    <div>
+      <h3>双博物馆日 · 上午铭记，下午看见<span class="pill tag-sight">游览日</span></h3>
+      <p class="route-line">🚇 地铁2号线直达，今天不开长途</p>
+      <ul>
+        <li><b>上午</b> 侵华日军南京大屠杀遇难同胞纪念馆：8:30 第一批入场，看到 11:30 左右（免费，实名预约）→ <a class="jump" href="#spot-jiniantang">景点功课</a></li>
+        <li><b>中午</b> 酒店对面就是科巷美食市集——南京人自己的食堂，边走边吃</li>
+        <li><b>下午</b> 南京博物院：<b>14:00 前入馆</b>，历史馆看六朝大概两小时（免费，需预约，16:00 停止检票）→ <a class="jump" href="#spot-nanbo">景点功课</a></li>
+      </ul>
+      <p class="stay-line">🏨 宿：南京 · 同一家酒店</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">31</span><span class="m">1月</span><span class="w">周日</span></div>
+    <div>
+      <h3>直达曲阜 · 全程最长一段<span class="pill tag-travel">赶路日</span></h3>
+      <p class="route-line">🚗 471公里 · 约6.5小时</p>
+      <ul>
+        <li><b>9:00 出发</b>，服务区解决午饭＋两次休息</li>
+        <li><b>15:30–16:00 天亮着到曲阜</b>，入住后休整，傍晚古城墙附近走走</li>
+      </ul>
+      <span class="note">⚠️ 今天是春节调休上班日——请假第①天</span>
+      <p class="stay-line">🏨 宿：曲阜 · 三孔景区一带</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">1</span><span class="m">2月</span><span class="w">周一</span></div>
+    <div>
+      <h3>三孔从容日 · 千年文脉<span class="pill tag-sight">游览日</span></h3>
+      <p class="route-line">🚗 傍晚 72公里 → 泰安岳母家（约1小时）</p>
+      <ul>
+        <li><b>上午</b> 孔庙：古柏、大成殿，给孩子讲讲孔子的故事 → <a class="jump" href="#spot-sankong">景点功课</a></li>
+        <li><b>中午</b> 阙里街吃饭</li>
+        <li><b>下午</b> 孔府；精力好再加孔林，<b>16:00 左右收工</b>发车去泰安</li>
+      </ul>
+      <span class="note">🎫 三孔门票须提前≥1天购买——1月31日前完成</span>
+      <p class="stay-line">🏨 宿：泰安 · 岳母家（连住三晚）</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">2–3</span><span class="m">2月</span><span class="w">二·三</span></div>
+    <div>
+      <h3>岳家日 · 陪老人，放空<span class="pill tag-rest">休整日</span></h3>
+      <ul>
+        <li>全天不赶路：陪老人说话，孩子自由跑</li>
+        <li>想出门的话：<b>岱庙</b>就在山下，20元现场扫码（冬季 8:00–17:00）→ <a class="jump" href="#spot-daimiao">景点功课</a>；累了就不去，完全随意</li>
+        <li>晚上跟姥姥姥爷爷爷奶奶看看泰山的照片——下次再来挑战十八盘？</li>
+      </ul>
+      <p class="stay-line">🏨 宿：岳母家</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">4</span><span class="m">2月</span><span class="w">周四</span></div>
+    <div>
+      <h3>回济南 · 到家<span class="pill tag-home">到家日</span></h3>
+      <p class="route-line">🚗 78公里 · 约1小时</p>
+      <ul>
+        <li>睡到自然醒，午饭后出发，<b>15:00 左右到家</b></li>
+        <li>卸行李、备年夜饭材料，晚上在自家沙发上歇着</li>
+      </ul>
+      <span class="note">请假第⑤天（最后一天）</span>
+      <p class="stay-line">🏠 宿：济南 · 自己家</p>
+    </div>
+  </article>
+
+  <article class="day">
+    <div class="date"><span class="d serif">5</span><span class="m">2月</span><span class="w">周五</span></div>
+    <div>
+      <h3>除夕 · 济南老家<span class="pill tag-home">过年</span></h3>
+      <ul>
+        <li>年夜饭、守岁，一个都不落下</li>
+        <li>今天起高速免费——我们早已到家，过路费一分不花 😄</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="spots">
+  <h2><span class="seal serif">馆</span>景点功课 · 出发前预习，现场寻宝</h2>
+  <p class="sec-note">每个点都配了「为什么值得去」「预习功课」「现场寻宝清单」——让孩子打着手电筒找答案，游览就变成了游戏。寻宝项可以打勾（手机会记住进度）。</p>
+
+  <!-- 纪念馆 -->
+  <article class="spot-card" id="spot-jiniantang">
+    <img class="banner" src="img/jiniantang_square.jpg" alt="纪念馆广场（宽幅实景）">
+    <div class="sc-inner">
+      <div class="sc-head"><h3>侵华日军南京大屠杀遇难同胞纪念馆</h3><span class="pill tag-sight">1/30 上午</span></div>
+      <div class="tags"><span class="t free">免费</span><span class="t">全员实名预约（含儿童）</span><span class="t">周一闭馆 · 我们去周六✓</span><span class="t">8:30 第一批入场</span></div>
+      <p class="why">这是每个中国人都该带孩子来一次的地方。不是为了记住仇恨，而是为了懂得：和平不是理所当然的，历史不能被战争与侵略掩埋。</p>
+      <div class="ph-grid">
+        <figure><img class="ph" src="img/jiniantang_ext1.jpg" alt="纪念馆外观纪念墙" loading="lazy"><figcaption>纪念馆外的纪念墙——到门口，先在这儿站一会儿</figcaption></figure>
+        <figure><img class="ph" src="img/jiniantang_ext2.jpg" alt="纪念馆建筑" loading="lazy"><figcaption>灰色的建筑体块，像一本翻不开的书</figcaption></figure>
+      </div>
+      <div class="prep">
+        <h4>📖 出发前预习（饭桌上讲给孩子听）</h4>
+        <ul>
+          <li><b>1937年12月13日</b>，南京城破后，侵华日军屠杀遇难同胞六周有余，<b>超过30万人</b>罹难。「30万」不是一个冷冰冰的数字，是30万个曾经活生生的人。</li>
+          <li>纪念馆广场上的<b>薪火炬</b>长明不熄——历史的火种不能灭，警示的火光一直亮着。</li>
+          <li><b>记忆墙</b>上刻着遇难者的名字与见证记录，其中很多面孔，和我们年纪相仿。</li>
+          <li>每年12月13日，全国很多城市都会响起防空警报——那一刻，整座城市停下来，一起记住。</li>
+        </ul>
+        <p class="parent-note">👨‍👩‍👧‍👦 给爸妈的话：馆内史实展陈照片与遗存档案，情绪浓度高。建议先看在户外的纪念区（广场、记忆墙、薪火炬），再根据孩子的状态进入主展馆；孩子若不适，随时可以出来——铭记是放在心里，不是硬撑着看完。</p>
+      </div>
+      <div class="quest-box">
+        <h4>🔍 现场寻宝（找到了就打勾）</h4>
+        <ul class="quest">
+          <li><input type="checkbox"><span>找到刻着名字的<b>记忆墙</b>，安静地看一分钟</span></li>
+          <li><input type="checkbox"><span>找到长明不灭的<b>薪火炬</b></span></li>
+          <li><input type="checkbox"><span>找到刻着「<b>300000</b>」的数字墙</span></li>
+          <li><input type="checkbox"><span>出来的路上，和爸爸妈妈说一件<b>你今天最想记住的事</b></span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 南京博物院 -->
+  <article class="spot-card" id="spot-nanbo">
+    <div class="sc-inner">
+      <div class="sc-head"><h3>南京博物院</h3><span class="pill tag-sight">1/30 下午</span></div>
+      <div class="tags"><span class="t free">免费</span><span class="t">官方渠道预约</span><span class="t">9:00–17:00 · 16:00停止检票</span><span class="t">孩子走亲子票（大人代约）</span></div>
+      <p class="why">一院六馆，从史前的陶鬲走到民国的街角——一部立起来的江南史诗。课本里读的「六朝古都」，在这里全是真家伙。</p>
+      <figure style="margin-bottom:4px"><img class="ph" style="height:200px" src="img/nanbo_front.jpg" alt="南京博物院大门" loading="lazy"><figcaption>南京博物院的正门——「一院六馆」逛完要半天，带娃挑最精华的走</figcaption></figure>
+      <div class="ph-grid">
+        <figure><img class="ph" src="img/nanbo_inside.jpg" alt="展馆内部彩画天花" loading="lazy"><figcaption>展馆里的彩画天花板，记得抬头看——古人的「吊顶」比商场漂亮多了</figcaption></figure>
+        <figure><img class="ph" src="img/nanbo_camel.jpg" alt="彩绘陶骆驼俑" loading="lazy"><figcaption>彩绘陶骆驼俑——一千年前的「国际物流」，骆驼就是当时的货车</figcaption></figure>
+        <figure><img class="ph" src="img/nanbo_chimes.jpg" alt="编磬（古代乐器）" loading="lazy"><figcaption>编磬——成语「金声玉振」说的就是它：2500年前的石头乐队</figcaption></figure>
+      </div>
+      <div class="prep">
+        <h4>📖 出发前预习</h4>
+        <ul>
+          <li><b>六朝是哪六朝？</b>——孙权建的吴、东晋，加上偏安江南的宋、齐、梁、陈。六个朝代都定都南京，南京因此得了个响亮的称号：<b>六朝古都</b>。</li>
+          <li>为什么南京又叫「<b>辟邪城</b>」？辟邪是南北朝陵墓前的神兽，有翅膀、能镇宅——是南京的城市名片之一。</li>
+          <li>博物院最出圈的是<b>民国馆</b>：整层楼复原了1930年代的南京街景——商铺、电车、老招牌，走进去像穿越，拍照最好看。</li>
+          <li>看展小贴士：历史馆是六朝主题的主战场，带娃<b>抓两小时精华</b>就好，贪多嚼不烂。</li>
+        </ul>
+      </div>
+      <div class="quest-box">
+        <h4>🔍 现场寻宝（找到了就打勾）</h4>
+        <ul class="quest">
+          <li><input type="checkbox"><span>找到<b>彩绘陶骆驼俑</b>，看看它背上的「货」</span></li>
+          <li><input type="checkbox"><span>找到<b>编磬</b>，想象一下它敲起来的声音</span></li>
+          <li><input type="checkbox"><span>在<b>民国馆</b>的街景前拍一张全家福</span></li>
+          <li><input type="checkbox"><span>每人投一票：今天<b>最意外的展品</b>是哪个？</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 三孔 -->
+  <article class="spot-card" id="spot-sankong">
+    <div class="sc-inner">
+      <div class="sc-head"><h3>三孔 · 孔庙 / 孔府 / 孔林</h3><span class="pill tag-sight">2/1 全天</span></div>
+      <div class="tags"><span class="t">门票 · 提前≥1天购买（「文博曲阜」公众号/美团/携程）</span><span class="t">儿童票优惠以渠道规则为准</span></div>
+      <p class="why">孔子的老家——一个延续了2500年的「家族」。全世界的孔子后代都认这里；课本里的「子曰」，出了曲阜就再难遇到这么浓的气场。</p>
+      <div class="ph-grid">
+        <figure><img class="ph" src="img/kongmiao_dacheng.jpg" alt="孔庙大成殿" loading="lazy"><figcaption>孔庙大成殿——民间把它与北京故宫太和殿并称「中国三大殿」</figcaption></figure>
+        <figure><img class="ph" src="img/kongmiao_confucius.jpg" alt="大成殿内孔子像" loading="lazy"><figcaption>殿内的孔子像——梦泽课本里的「子曰」，本尊来了</figcaption></figure>
+      </div>
+      <div class="prep">
+        <h4>📖 出发前预习</h4>
+        <ul>
+          <li><b>孔子是谁？</b>——春秋末期鲁国人（就是今天的曲阜），大教育家、思想家，传说有弟子3000人。梦泽语文课背的「学而时习之」「有朋自远方来」，都出自和他弟子编成的《论语》——这次是去见「编书的爷爷」。</li>
+          <li><b>孔融让梨</b>就是曲阜的故事——「哥哥让大梨给弟弟」，讲的就是这片土地上养出来的规矩。</li>
+          <li>大成殿前那棵<b>「先师手植桧」</b>：传说是孔子亲手种的树。原树早已不在，今树是后世几度补种——但「有教无类」的精神一直传到了今天。</li>
+          <li>大成殿前的一排<b>盘龙石柱</b>是整根石料雕出来的，全国罕见——和故宫的柱子比一比，问孩子喜欢哪一根。</li>
+          <li><b>奎文阁</b>是孔庙的藏书楼，过去读书人进京赶考，都会来拜一拜、求个「魁星点斗」。</li>
+        </ul>
+      </div>
+      <div class="quest-box">
+        <h4>🔍 现场寻宝（找到了就打勾）</h4>
+        <ul class="quest">
+          <li><input type="checkbox"><span>站在<b>奎文阁</b>下，齐齐背一句《论语》</span></li>
+          <li><input type="checkbox"><span>数一数大成殿前的<b>盘龙石柱</b>有几根</span></li>
+          <li><input type="checkbox"><span>找到「<b>先师手植桧</b>」，猜猜树龄</span></li>
+          <li><input type="checkbox"><span>欣泽任务：听完<b>孔融让梨</b>，说说自己让过一次什么</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 岱庙 -->
+  <article class="spot-card" id="spot-daimiao">
+    <div class="sc-inner">
+      <div class="sc-head"><h3>岱庙（可选）</h3><span class="pill tag-rest">岳家日顺路 · 20元现场扫码</span></div>
+      <div class="tags"><span class="t">冬季 8:00–17:00</span><span class="t">就在泰安山下，去留全凭当天精力</span></div>
+      <p class="why">古代皇帝登泰山封禅前的「行宫」——岱庙就是泰山的「山门」。咱就住在山脚下，这是属于我们家的「后花园景点」。</p>
+      <figure style="margin-bottom:4px"><img class="ph" style="height:200px" src="img/daimiao_tiankuang.jpg" alt="岱庙天贶殿" loading="lazy"><figcaption>天贶殿——宋代建起的大殿，民间把它与故宫太和殿、孔庙大成殿并称「中国三大殿」</figcaption></figure>
+      <div class="ph-grid">
+        <figure><img class="ph" src="img/daimiao_gate.jpg" alt="岱庙正阳门" loading="lazy"><figcaption>正阳门——岱庙的正门，像一座小城楼</figcaption></figure>
+        <figure><img class="ph" src="img/daimiao_1907.jpg" alt="1907年的岱庙老照片" loading="lazy"><figcaption><b>今昔对比</b>：这是1907年拍的岱庙——120年前，院子里的人还穿着长袍；古建筑到今天还站着</figcaption></figure>
+      </div>
+      <div class="prep">
+        <h4>📖 出发前预习（1分钟版）</h4>
+        <ul>
+          <li><b>什么是「封禅」？</b>——古代皇帝觉得功绩够大了，就到泰山向天地「汇报演出」：山上筑坛祭天叫「封」，山下辟场祭地叫「禅」。岱庙，就是皇帝上山前的「行宫」和祭祀起点。</li>
+          <li>天贶殿里有一幅<b>宋代大型壁画</b>，画的是泰山神出门「上班」的仪仗队伍——长达数米，像一幅展开的连环画。</li>
+          <li>庙里的碑刻从秦朝到清朝都有，是一座露天的「石头书房」。</li>
+        </ul>
+      </div>
+      <div class="quest-box">
+        <h4>🔍 现场寻宝（轻松版）</h4>
+        <ul class="quest">
+          <li><input type="checkbox"><span>找到岱庙的<b>正阳门</b>（正门城楼）</span></li>
+          <li><input type="checkbox"><span>站在<b>天贶殿</b>前抬头看：屋檐和故宫的太和殿像不像？</span></li>
+          <li><input type="checkbox"><span>在<b>1907年老照片</b>同一个角度，拍一张「跨了120年」的合影</span></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="stay">
+  <h2><span class="seal serif">宿</span>住宿方案 · 一间房住得舒服，车宿也安顿好</h2>
+  <p class="sec-note">评分与设施信息核实自携程酒店详情页及住客点评（2026年12月）；价格为参考价【估计】，春节实价以下单前为准。原则：只订一间房、可免费取消。</p>
+
+  <div class="hotel-card">
+    <h4>南京 · 亚朵轻居酒店（新街口大行宫地铁站店）<span class="pick">首选</span></h4>
+    <div class="chips">
+      <span class="chip hot">🚇 距大行宫地铁站260米</span><span class="chip hot">🅿️ 专属停车场·免费</span>
+      <span class="chip">⭐ 携程4.7分 · 2960条点评</span><span class="chip">👦 17岁以下免费用现有床铺</span><span class="chip">🌙 入住办理至次日06:00</span>
+    </div>
+    <div class="ph-grid" style="margin:10px 0 4px;">
+      <figure><img class="ph" style="height:150px" src="img/hotel_atourA.jpg" alt="亚朵轻居客房实景" loading="lazy"><figcaption>客房实景（携程酒店相册）——大床房，两人住宽敞</figcaption></figure>
+    </div>
+    <p class="rec">为什么推荐：位置就是效率——住客实测「2号线2站到南博、1站到新街口」，双博物馆日全程不开车；<b>免费专属停车场对「我带一个孩子车宿」是决定性因素</b>；房间两人住宽敞，儿童免费用现有床铺不额外花钱。午夜到店也办得了入住。</p>
+    <div class="quote">💬 住客原声：「出地铁2分钟就到酒店，<b>对面就是科巷小吃街</b>，简直住进了米缸」「2号线3站路到明孝陵，2站到南博，超级超级方便」</div>
+    <p class="price">秦淮区太平南路58号 · 参考价 ¥380–450/晚【估计】 · 1/29–31 两晚 · 下单前电话确认凌晨入住</p>
+  </div>
+
+  <div class="hotel-card">
+    <h4>南京 · 亚朵酒店（新街口中山东路店）</h4>
+    <div class="chips"><span class="chip">🆕 新开不久</span><span class="chip">⭐ 4.7分 · 355条点评</span><span class="chip">🅿️ 免费停车场</span><span class="chip">🤖 机器人服务 · 免费洗衣</span></div>
+    <p class="rec">想要更新的房间选这家；新街口更热闹，但双博物馆日地铁不如大行宫顺路。点评数还少（新店），证据薄一点。</p>
+    <p class="price">参考价 ¥450–550/晚【估计】</p>
+  </div>
+
+  <div class="hotel-card">
+    <h4>南京 · 全季酒店（新街口中央商场店）</h4>
+    <div class="chips"><span class="chip">💰 性价比</span><span class="chip">🚇 近地铁1号线</span></div>
+    <p class="rec">预算型选择，周边吃饭方便；设施比前两家旧一档。</p>
+    <p class="price">参考价 ¥330–400/晚【估计】</p>
+  </div>
+
+  <div class="hotel-card">
+    <h4>曲阜 · 阙里宾舍（三孔景区店）<span class="pick">首选</span></h4>
+    <div class="chips">
+      <span class="chip hot">📍 距孔庙170米 · 孔府190米</span><span class="chip hot">🏯 庭院式建筑</span>
+      <span class="chip">⭐ 携程4.7分 · 2362条点评</span><span class="chip">🅿️ 免费停车 · 有充电桩</span><span class="chip">👧 儿童托管 · 儿童餐</span>
+    </div>
+    <div class="ph-grid" style="margin:10px 0 4px;">
+      <figure><img class="ph" style="height:150px" src="img/hotel_queliD.jpg" alt="阙里宾舍中式庭院入口" loading="lazy"><figcaption>宾舍的庭院门廊——红灯笼一挂，就是过年的气氛（携程酒店相册）</figcaption></figure>
+      <figure><img class="ph" style="height:150px" src="img/hotel_queliC.jpg" alt="阙里宾舍中餐厅" loading="lazy"><figcaption>店内中餐厅——「孔府家宴」就开在这里</figcaption></figure>
+    </div>
+    <p class="rec">为什么推荐：<b>右临孔庙、后依孔府</b>，步行10分钟进景区——第二天一早看城门开启仪式、错峰进孔庙都占尽先机；四合院式布局、回廊贯通，刘海粟题字，本身就是「三孔」的一部分。诚实提示：1986年老店、2019年装修，住客反映<b>卫浴设施有些年代感</b>——用位置和文化气氛补。</p>
+    <div class="quote">💬 住客原声：「孔府前、孔庙侧，最核心的位置」「早上看开城门仪式，白天逛三孔景区，晚上尼山圣境看夜景」</div>
+    <p class="price">阙里街1号 · 参考价 ¥380–700/晚【估计】 · 1/31 一晚 · 儿童早餐1.2米以下免费</p>
+  </div>
+
+  <div class="hotel-card">
+    <h4>曲阜 · 香格里拉大酒店（三孔景区店）</h4>
+    <div class="chips"><span class="chip hot">🏊 室内泳池</span><span class="chip">👨‍👩‍👧 亲子设施靠前</span><span class="chip">💰 ¥494起</span></div>
+    <p class="rec">1月31日开了6.5小时最累的一段，<b>泳池是给孩子最好的「解压药」</b>；想住得更现代舒适就选它，代价是离景区比阙里宾舍远一点、价格高一档。</p>
+    <p class="price">参考价 ¥500–700/晚【估计】</p>
+  </div>
+
+  <div class="hotel-card">
+    <h4>曲阜 · 鲁能JW万豪酒店</h4>
+    <div class="chips"><span class="chip">🏆 豪华榜前列</span><span class="chip">🛁 硬件最好</span></div>
+    <p class="rec">想把曲阜这晚住得最舒适的话；三家里价格最高。</p>
+    <p class="price">参考价 ¥600–900/晚【估计】</p>
+  </div>
+
+  <div class="stay-item">
+    <div><b>泰安 · 岳母家</b><p>回老婆家陪老人，孩子有撒欢的地方；2/1–3 连住三晚</p></div>
+    <span class="nights">2/1–3 · 3晚</span>
+  </div>
+  <div class="stay-item">
+    <div><b>济南 · 自己家</b><p>到家即安顿，除夕过年</p></div>
+    <span class="nights gray">2/4起 · 到家</span>
+  </div>
+
+  <div class="car-note">🚙 <b>车宿安排</b>：我带一个孩子睡车里——N90 露营模式电加热供暖（封闭空间不烧油取暖，防一氧化碳）；两家首选酒店都有自有停车场，订时再确认24小时安保。三晚酒店合计预算约 <b>¥1300–1900</b>（平日参考价，以实价为准）。</div>
+</section>
+
+<section id="keydates">
+  <h2><span class="seal serif">期</span>关键日子</h2>
+  <ul class="keys">
+    <li><span class="k">本周内</span><span class="v">酒店定方向 → 查实价、下「可免费取消」档；两个预约入口走查一遍</span></li>
+    <li><span class="k">1月10日前</span><span class="v">纪念馆公众号完成全家预录 ＋ 酒店订单落定</span></li>
+    <li><span class="k">1月23日(六)</span><span class="v"><b>8:00 抢纪念馆票 ｜ 18:00 抢南京博物院票</b>——提醒已设，到点回「抢」即可</span></li>
+    <li><span class="k">1月31日前</span><span class="v">三孔门票购妥（提前≥1天规则）</span></li>
+    <li><span class="k">1月29日(五)</span><span class="v">19:00 出发——加满油、检查车辆、后备箱装好；出发前一晚把「景点功课」讲给孩子听</span></li>
+  </ul>
+</section>
+
+<section id="checklist">
+  <h2><span class="seal serif">备</span>出行前清单</h2>
+  <div class="check">
+    <div class="box"><h4>证件</h4><p>四人身份证（原件随身）· 孩子购儿童票的证件</p></div>
+    <div class="box"><h4>车上</h4><p>儿童安全座椅 · 充电线＋充电宝 · 保温杯零食 · 晕车贴 · 垃圾袋</p></div>
+    <div class="box"><h4>健康</h4><p>感冒药、退烧药、创可贴、个人常用药</p></div>
+    <div class="box"><h4>衣物</h4><p>羽绒服＋保暖分层——1月的苏北鲁南是真冷；博物馆有暖气，洋葱式穿法</p></div>
+    <div class="box"><h4>车辆</h4><p>胎压 · 玻璃水 · 出发前加满油 · 应急充气泵</p></div>
+    <div class="box"><h4>功课</h4><p>出发前一晚放纪念馆/南博的纪录片片段预热；把本页「寻宝清单」读给孩子听</p></div>
+  </div>
+</section>
+
+<footer>
+  <div style="padding:0;">
+    假期依据：国务院办公厅通知（国办发明电〔2026〕10号）——春节 2月5日（除夕）至 2月13日放假，1月31日（周日）上班。<br>
+    场馆规则以各官方当期公告为准；本页价格均为参考价。里程为路线接口实测值。酒店信息核实自携程详情页与住客点评（2026年12月）。<br>
+    景点实景照片来自 Wikimedia Commons（CC BY / CC BY-SA / CC0 / Public Domain），酒店配图为携程酒店相册；均仅家庭内部行程学习使用，版权归原作者。<br>
+    整理于 2026年12月26日 · 本页面不含任何证件号/手机号等敏感信息，可放心转发家人群。
+  </div>
+</footer>
+
+</div>
+
+<script>
+// 寻宝清单打勾进度：本机 localStorage 记住，下次打开还在
+(function(){
+  try{
+    var boxes = document.querySelectorAll('.quest input[type=checkbox]');
+    boxes.forEach(function(cb, i){
+      var key = 'trip2027_quest_' + i;
+      try{ cb.checked = localStorage.getItem(key) === '1'; }catch(e){}
+      cb.addEventListener('change', function(){
+        try{ localStorage.setItem(key, cb.checked ? '1' : '0'); }catch(e){}
+      });
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
